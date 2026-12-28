@@ -195,11 +195,23 @@ Cookie: role=admin</pre>
     </figure>
   </article>
 
+  <article class="chain">
+    <h3>ColddBox: from a web page to root</h3>
+    <p>A penetration test of a deliberately vulnerable lab machine, run from Kali in VirtualBox. Each step is paired with the fix that would have stopped it.</p>
+    <ol>
+      <li><div><h4>Find the machine</h4><p>netdiscover, then <code>nmap -sV</code>. Ports 80 and 4512 answer, and the web server runs WordPress.</p></div><p class="fix"><span>Fix</span> Expose only the services that must be public.</p></li>
+      <li><div><h4>List the users</h4><p>WPScan returns three WordPress usernames.</p></div><p class="fix"><span>Fix</span> Block user enumeration and give the same login error for every failure.</p></li>
+      <li><div><h4>Guess a password</h4><p>A brute force with the rockyou.txt wordlist gets one account into the dashboard.</p></div><p class="fix"><span>Fix</span> Rate-limit logins, reject breached passwords, require a second factor.</p></li>
+      <li><div><h4>Run code</h4><p>The theme editor lets me replace the 404 page with a PHP reverse shell. Netcat catches it.</p></div><p class="fix"><span>Fix</span> Set <code>DISALLOW_FILE_EDIT</code> so the dashboard cannot change PHP.</p></li>
+      <li><div><h4>Become root</h4><p>The <code>find</code> binary has the SUID bit set. One command from GTFOBins gives a root shell.</p></div><p class="fix"><span>Fix</span> Remove the SUID bit and audit which binaries carry it.</p></li>
+    </ol>
+    <p class="actions"><a class="btn" href="https://github.com/BHASHER2229/Minor" target="_blank" rel="noopener noreferrer">Read the full report</a></p>
+  </article>
+
   <ul class="rows">
     <li>
-      <h3>CyberMap</h3>
-      <p>An open map of free, checked cyber security learning resources across 15 domains, with an assistant that only recommends what has been verified. Next.js, TypeScript, Supabase.</p>
-      <a href="https://github.com/AI-Deamon/cybermap" target="_blank" rel="noopener noreferrer">Code</a>
+      <h3>Reflected XSS</h3>
+      <p>In a team of three, found a cross-site scripting flaw in a live site's search parameter with Google dorks, Burp Suite and manual testing, and reported it through Open Bug Bounty.</p>
     </li>
     <li>
       <h3>Network scanner</h3>
@@ -207,17 +219,13 @@ Cookie: role=admin</pre>
       <a href="https://github.com/BHASHER2229/SIME_Internship_phase1" target="_blank" rel="noopener noreferrer">Code</a>
     </li>
     <li>
-      <h3>ICM Builder</h3>
-      <p>A skill that writes folder-level context files into a codebase so AI coding agents keep track of how it fits together.</p>
-      <a href="https://github.com/AI-Deamon/icm-builder-skill" target="_blank" rel="noopener noreferrer">Code</a>
+      <h3>CyberMap</h3>
+      <p>An open map of free, checked cyber security learning resources across 15 domains, with an assistant that only recommends what has been verified. Next.js, TypeScript, Supabase.</p>
+      <a href="https://github.com/AI-Deamon/cybermap" target="_blank" rel="noopener noreferrer">Code</a>
     </li>
     <li>
       <h3>NotePass</h3>
       <p>Android password manager with AES-256 encryption, a master password, and encrypted local and Firebase backup. Java, 2023–2024.</p>
-    </li>
-    <li>
-      <h3>Home lab</h3>
-      <p>Kali, Ubuntu and Windows 10 virtual machines in VirtualBox for practising attacks and watching what they leave behind. 2024 to now.</p>
     </li>
   </ul>
 </section>
