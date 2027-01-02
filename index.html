@@ -7,10 +7,10 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Bhaskar Pittala · Web and API penetration tester</title>
 <meta name="description" content="Cyber Security Engineer in Bengaluru. Web application and API penetration testing, security tools and DevSecOps pipelines, and a beginner course in practical cyber security.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316203A'/%3E%3Cpath d='M7 9l8 7-8 7' fill='none' stroke='%23FFE14D' stroke-width='3'/%3E%3Cpath d='M17 24h9' stroke='%23FFFFFF' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1014'/%3E%3Cpath d='M7 9l8 7-8 7' fill='none' stroke='%23FF9F43' stroke-width='3'/%3E%3Cpath d='M17 24h9' stroke='%2300FFD1' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Spline+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,500;87.5,700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,13 +18,13 @@
 
 <header class="bar">
   <div class="wrap bar-in">
-    <a class="brand" href="#top">Bhaskar Pittala</a>
+    <a class="brand" href="#top">bhaskar@pittala:~$</a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#teaching">Teaching</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
+      <a href="#work">work</a>
+      <a href="#projects">projects</a>
+      <a href="#teaching">teaching</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
     </nav>
     <a class="btn small" href="resume.pdf" download="Bhaskar_Pittala_Resume.pdf">Resume</a>
   </div>
@@ -33,12 +33,12 @@
 <main id="main">
 <section class="hero wrap" id="top">
   <div class="intro">
-    <h1>Bhaskar Pittala, web and API penetration tester</h1>
-    <p class="thesis">I break web apps and APIs <mark>before attackers do.</mark></p>
+    <h1>Bhaskar<br>Pittala</h1>
+    <p class="thesis">I break web apps and APIs before attackers do.</p>
     <p class="lede">Cyber Security Engineer at Bsolsystems, Bengaluru. I test applications and report what breaks, with a proof of concept and a fix. I also build security tools: a scanning pipeline, a network scanner and an endpoint monitoring tool.</p>
     <p class="actions">
       <a class="btn solid" href="#contact">Get in touch</a>
-      <a class="btn" href="resume.pdf" download="Bhaskar_Pittala_Resume.pdf">Download resume (PDF)</a>
+      <a class="btn" href="sample-report.html">Read a sample report</a>
     </p>
   </div>
 
@@ -122,8 +122,7 @@ Cookie: role=admin</pre>
 </section>
 
 <section class="wrap" id="work">
-  <h2>Work</h2>
-  <div class="body">
+  <h2><span>$ cat</span> work.log</h2>
   <ol class="log">
     <li>
       <p class="when">Jul 2025 – now</p>
@@ -131,14 +130,11 @@ Cookie: role=admin</pre>
         <h3>Cyber Security Engineer</h3>
         <p class="where">Bsolsystems Pvt. Ltd, Bengaluru</p>
         <ul>
-          <li>Penetration testing on 5+ web applications and APIs, with 10+ critical or high-severity vulnerabilities reported, each with proof of concept and remediation guidance.</li>
-          <li>REST API testing for authentication, authorization and business-logic flaws with Burp Suite.</li>
-          <li>Built a DevSecOps pipeline that runs code, dependency, container, network and web scans and collects the results in one dashboard. Bsolsystems teams use it on about 5 to 7 projects a month.</li>
-          <li>Built a network mapping engine on top of Nmap, and a Windows endpoint monitoring tool with an agent, a server and a central dashboard. The monitoring tool runs on about 50 computers.</li>
-          <li>Monitored Kaspersky endpoint security alerts and took the necessary action.</li>
-          <li>Security audits and training.</li>
+          <li>Tested 5+ web applications and APIs and reported 10+ critical or high-severity vulnerabilities, each with a proof of concept and a fix.</li>
+          <li>Built the security pipeline, network mapping engine and endpoint monitoring tool listed below.</li>
+          <li>Monitored Kaspersky endpoint alerts and took the necessary action; carried out security audits and training.</li>
         </ul>
-        <p class="sub">Found and exploited in production systems</p>
+        <p class="sub">Found during penetration tests of production systems</p>
         <ul class="tags">
           <li>Account takeover</li>
           <li>Token forgery</li>
@@ -148,133 +144,118 @@ Cookie: role=admin</pre>
       </div>
     </li>
     <li>
-      <p class="when">May – Dec 2024</p>
+      <p class="when">2024</p>
       <div>
-        <h3>Customer Support and QA Intern</h3>
-        <p class="where">PNH Consulting Pvt. Ltd</p>
+        <h3>Bug hunter, OpenBugBounty</h3>
+        <p class="where">Found and responsibly disclosed cross-site scripting (XSS) on live websites.</p>
       </div>
     </li>
     <li>
-      <p class="when">2024</p>
+      <p class="when">May – Dec 2024</p>
       <div>
-        <h3>Bug hunter</h3>
-        <p class="where">OpenBugBounty</p>
-        <p>Found and responsibly disclosed cross-site scripting (XSS) on live websites using Google dorks and Burp Suite, with detailed proofs of concept.</p>
+        <h3>Customer Support and QA Intern, PNH Consulting</h3>
       </div>
     </li>
     <li>
       <p class="when">Online</p>
       <div>
         <h3>Cyber Security Trainee</h3>
-        <p class="where">Internship</p>
-        <p>Vulnerability assessment and penetration testing on live web applications.</p>
+        <p class="where">Internship: vulnerability assessment and penetration testing on live web applications.</p>
       </div>
     </li>
   </ol>
-  </div>
+</section>
+
+<section class="wrap" id="method">
+  <h2><span>$ cat</span> how-i-test.md</h2>
+  <ol class="method">
+    <li><h3>Agree the scope</h3><p>What I may test and when, with written permission, before anything starts.</p></li>
+    <li><h3>Run the tools</h3><p>A first pass with scanners shows what is exposed.</p></li>
+    <li><h3>Read the JavaScript</h3><p>The site's JavaScript files show how the application works and which endpoints it calls.</p></li>
+    <li><h3>Map the site</h3><p>I list the pages and endpoints, and check which ones anyone can reach.</p></li>
+    <li><h3>Find the attack surface</h3><p>Logins, inputs and endpoints where something could go wrong.</p></li>
+    <li><h3>Exploit it by hand</h3><p>I prove each weakness is real, and how far it goes.</p></li>
+    <li><h3>Score each finding</h3><p>Every finding goes into a vulnerability assessment with a severity.</p></li>
+    <li><h3>Report and retest</h3><p>You get the evidence, impact and fix for each one, then I check the fixes hold. <a href="sample-report.html">See a sample</a>.</p></li>
+  </ol>
 </section>
 
 <section class="wrap" id="projects">
-  <h2>Projects</h2>
-  <div class="body">
-  <section class="group" aria-labelledby="g-work">
-    <h3 id="g-work">Built at Bsolsystems</h3>
+  <h2><span>$ ls</span> projects/</h2>
 
-    <article class="card wide">
-      <h4>DevSecOps security pipeline</h4>
-      <p>Jenkins runs the scanners against a project, and a web dashboard turns their separate reports into one list of issues. Used on about 5 to 7 projects a month.</p>
-      <dl class="pipe">
-        <div><dt>Source code</dt><dd>SonarQube</dd></div>
-        <div><dt>Dependencies</dt><dd>Dependency-Check, Trivy</dd></div>
-        <div><dt>Containers</dt><dd>Trivy image scan</dd></div>
-        <div><dt>Network</dt><dd>Nmap</dd></div>
-        <div><dt>Running app</dt><dd>OWASP ZAP (DAST)</dd></div>
-      </dl>
-      <p class="merge"><strong>One list of issues</strong> to triage, assign and report on</p>
-      <p class="meta">FastAPI · Celery · PostgreSQL · React · TypeScript · Docker · private code</p>
-    </article>
+  <p class="dir">testing/</p>
+  <article class="chain">
+    <h3>ColddBox: from a web page to root</h3>
+    <p>A penetration test of a deliberately vulnerable lab machine: WordPress users, a guessed password, a reverse shell, then root. Written up the way I would for a client.</p>
+    <p class="actions">
+      <a class="btn solid" href="sample-report.html">Read the sample report</a>
+      <a class="btn" href="https://github.com/BHASHER2229/Minor" target="_blank" rel="noopener noreferrer">Original lab notes</a>
+    </p>
+  </article>
+  <ul class="rows">
+    <li>
+      <h3>Reflected XSS</h3>
+      <p>In a team of three, found the flaw in a live site's search parameter and reported it through Open Bug Bounty.</p>
+    </li>
+  </ul>
 
-    <article class="card">
-      <h4>Network mapping engine</h4>
-      <p>Finds the open ports and services on each host with Nmap, then adds checks that fit them, such as SMB, RDP, SSH and databases, to a standard set. It turns the raw output into findings with PDF and HTML reports, and a local AI model can review them.</p>
-      <p class="meta">Python · Nmap · private code</p>
-    </article>
+  <p class="dir">bsolsystems/</p>
+  <article class="chain lead">
+    <h3>DevSecOps security pipeline</h3>
+    <p>Jenkins runs the scanners, and a dashboard turns their reports into one list of issues to triage and assign. Used on about 5 to 7 projects a month.</p>
+    <dl class="pipe">
+      <div><dt>Source code</dt><dd>SonarQube</dd></div>
+      <div><dt>Dependencies</dt><dd>Dependency-Check, Trivy</dd></div>
+      <div><dt>Containers</dt><dd>Trivy image scan</dd></div>
+      <div><dt>Network</dt><dd>Nmap</dd></div>
+      <div><dt>Running app</dt><dd>OWASP ZAP (DAST)</dd></div>
+    </dl>
+  </article>
+  <ul class="rows">
+    <li>
+      <h3>Network mapping engine</h3>
+      <p>Finds open ports and services with Nmap, adds checks that fit them, and writes PDF and HTML reports. Python.</p>
+    </li>
+    <li>
+      <h3>Endpoint monitoring tool</h3>
+      <p>A Windows agent and central dashboard for inventory, security status and application usage, running on about 50 computers. Python, Flask, PostgreSQL.</p>
+    </li>
+  </ul>
 
-    <article class="card">
-      <h4>Endpoint monitoring tool</h4>
-      <p>A Windows agent collects application usage, hardware and software inventory, and security status such as antivirus, firewall and BitLocker. It keeps recording offline and syncs to a central dashboard. Runs on about 50 computers.</p>
-      <p class="meta">Python · Flask · PostgreSQL · private code</p>
-    </article>
-  </section>
-
-  <section class="group" aria-labelledby="g-personal">
-    <h3 id="g-personal">Personal projects</h3>
-
-    <article class="card wide flag">
-      <div>
-        <h4>Auth Analyzer</h4>
-        <p>A Chrome and Edge extension that reads the third-party apps page of your Google Account, explains in plain words what each app can access, and tells you what to check next.</p>
-        <p>The rules are deterministic and run locally: no AI, no external service. Anything it does not recognise is never marked low risk.</p>
-        <p class="meta">JavaScript · Manifest V3 · built for ExaThon India 2026</p>
-        <p class="actions">
-          <a class="btn solid" href="https://ai-deamon.github.io/auth-analyzer/" target="_blank" rel="noopener noreferrer">Try the demo</a>
-          <a class="btn" href="https://github.com/AI-Deamon/auth-analyzer" target="_blank" rel="noopener noreferrer">View the code</a>
-        </p>
-      </div>
-      <figure>
-        <svg viewBox="0 0 296 136" role="img" aria-label="105 dots, one per connected app; 10 are highlighted"><circle cx="8" cy="8" r="6" class="hit"/><circle cx="28" cy="8" r="6" class="hit"/><circle cx="48" cy="8" r="6" class="hit"/><circle cx="68" cy="8" r="6" class="hit"/><circle cx="88" cy="8" r="6" class="hit"/><circle cx="108" cy="8" r="6" class="hit"/><circle cx="128" cy="8" r="6" class="hit"/><circle cx="148" cy="8" r="6" class="hit"/><circle cx="168" cy="8" r="6" class="hit"/><circle cx="188" cy="8" r="6" class="hit"/><circle cx="208" cy="8" r="6"/><circle cx="228" cy="8" r="6"/><circle cx="248" cy="8" r="6"/><circle cx="268" cy="8" r="6"/><circle cx="288" cy="8" r="6"/><circle cx="8" cy="28" r="6"/><circle cx="28" cy="28" r="6"/><circle cx="48" cy="28" r="6"/><circle cx="68" cy="28" r="6"/><circle cx="88" cy="28" r="6"/><circle cx="108" cy="28" r="6"/><circle cx="128" cy="28" r="6"/><circle cx="148" cy="28" r="6"/><circle cx="168" cy="28" r="6"/><circle cx="188" cy="28" r="6"/><circle cx="208" cy="28" r="6"/><circle cx="228" cy="28" r="6"/><circle cx="248" cy="28" r="6"/><circle cx="268" cy="28" r="6"/><circle cx="288" cy="28" r="6"/><circle cx="8" cy="48" r="6"/><circle cx="28" cy="48" r="6"/><circle cx="48" cy="48" r="6"/><circle cx="68" cy="48" r="6"/><circle cx="88" cy="48" r="6"/><circle cx="108" cy="48" r="6"/><circle cx="128" cy="48" r="6"/><circle cx="148" cy="48" r="6"/><circle cx="168" cy="48" r="6"/><circle cx="188" cy="48" r="6"/><circle cx="208" cy="48" r="6"/><circle cx="228" cy="48" r="6"/><circle cx="248" cy="48" r="6"/><circle cx="268" cy="48" r="6"/><circle cx="288" cy="48" r="6"/><circle cx="8" cy="68" r="6"/><circle cx="28" cy="68" r="6"/><circle cx="48" cy="68" r="6"/><circle cx="68" cy="68" r="6"/><circle cx="88" cy="68" r="6"/><circle cx="108" cy="68" r="6"/><circle cx="128" cy="68" r="6"/><circle cx="148" cy="68" r="6"/><circle cx="168" cy="68" r="6"/><circle cx="188" cy="68" r="6"/><circle cx="208" cy="68" r="6"/><circle cx="228" cy="68" r="6"/><circle cx="248" cy="68" r="6"/><circle cx="268" cy="68" r="6"/><circle cx="288" cy="68" r="6"/><circle cx="8" cy="88" r="6"/><circle cx="28" cy="88" r="6"/><circle cx="48" cy="88" r="6"/><circle cx="68" cy="88" r="6"/><circle cx="88" cy="88" r="6"/><circle cx="108" cy="88" r="6"/><circle cx="128" cy="88" r="6"/><circle cx="148" cy="88" r="6"/><circle cx="168" cy="88" r="6"/><circle cx="188" cy="88" r="6"/><circle cx="208" cy="88" r="6"/><circle cx="228" cy="88" r="6"/><circle cx="248" cy="88" r="6"/><circle cx="268" cy="88" r="6"/><circle cx="288" cy="88" r="6"/><circle cx="8" cy="108" r="6"/><circle cx="28" cy="108" r="6"/><circle cx="48" cy="108" r="6"/><circle cx="68" cy="108" r="6"/><circle cx="88" cy="108" r="6"/><circle cx="108" cy="108" r="6"/><circle cx="128" cy="108" r="6"/><circle cx="148" cy="108" r="6"/><circle cx="168" cy="108" r="6"/><circle cx="188" cy="108" r="6"/><circle cx="208" cy="108" r="6"/><circle cx="228" cy="108" r="6"/><circle cx="248" cy="108" r="6"/><circle cx="268" cy="108" r="6"/><circle cx="288" cy="108" r="6"/><circle cx="8" cy="128" r="6"/><circle cx="28" cy="128" r="6"/><circle cx="48" cy="128" r="6"/><circle cx="68" cy="128" r="6"/><circle cx="88" cy="128" r="6"/><circle cx="108" cy="128" r="6"/><circle cx="128" cy="128" r="6"/><circle cx="148" cy="128" r="6"/><circle cx="168" cy="128" r="6"/><circle cx="188" cy="128" r="6"/><circle cx="208" cy="128" r="6"/><circle cx="228" cy="128" r="6"/><circle cx="248" cy="128" r="6"/><circle cx="268" cy="128" r="6"/><circle cx="288" cy="128" r="6"/></svg>
-        <figcaption>One real account: <strong>105 apps</strong> connected, and <mark>only 10</mark> could reach account data such as Gmail or Drive.</figcaption>
-      </figure>
-    </article>
-
-    <article class="card">
-      <h4>AI-DLP</h4>
-      <p>Built with a friend and still in testing. A browser extension and a local Windows agent spot secrets and personal data before they reach an AI tool, then warn, offer a cleaned copy or block.</p>
-      <p class="meta">Python · JavaScript · private code</p>
-    </article>
-
-    <article class="card">
-      <h4>CyberMap</h4>
-      <p>An open map of free cyber security learning resources across 15 domains. Its assistant can only recommend resources from the published catalogue, and its link checker is hardened against SSRF.</p>
-      <p class="meta">Next.js · TypeScript · Supabase</p>
-      <p class="actions"><a class="btn" href="https://github.com/AI-Deamon/cybermap" target="_blank" rel="noopener noreferrer">View the code</a></p>
-    </article>
-  </section>
-
-  <section class="group" aria-labelledby="g-labs">
-    <h3 id="g-labs">Labs and earlier work</h3>
-
-    <article class="card wide chain">
-      <h4>ColddBox: from a web page to root</h4>
-      <p>A penetration test of a deliberately vulnerable lab machine, run from Kali in VirtualBox. Each step is paired with the fix that would have stopped it.</p>
-      <ol>
-      <li><div><h5>Find the machine</h5><p>netdiscover, then <code>nmap -sV</code>. Ports 80 and 4512 answer, and the web server runs WordPress.</p></div><p class="fix"><span>What stops it</span> Expose only the services that must be public.</p></li>
-      <li><div><h5>List the users</h5><p>WPScan returns three WordPress usernames.</p></div><p class="fix"><span>What stops it</span> Block user enumeration and give the same login error for every failure.</p></li>
-      <li><div><h5>Guess a password</h5><p>A brute force with the rockyou.txt wordlist gets one account into the dashboard.</p></div><p class="fix"><span>What stops it</span> Rate-limit logins, reject breached passwords, require a second factor.</p></li>
-      <li><div><h5>Run code</h5><p>The theme editor lets me replace the 404 page with a PHP reverse shell. Netcat catches it.</p></div><p class="fix"><span>What stops it</span> Set <code>DISALLOW_FILE_EDIT</code> so the dashboard cannot change PHP.</p></li>
-      <li><div><h5>Become root</h5><p>The <code>find</code> binary has the SUID bit set. One command from GTFOBins gives a root shell.</p></div><p class="fix"><span>What stops it</span> Remove the SUID bit and audit which binaries carry it.</p></li>
-    </ol>
-      <p class="actions"><a class="btn" href="https://github.com/BHASHER2229/Minor" target="_blank" rel="noopener noreferrer">Read the full report</a></p>
-    </article>
-
-    <article class="card">
-      <h4>Reflected XSS</h4>
-      <p>In a team of three, found a cross-site scripting flaw in a live site's search parameter and reported it through Open Bug Bounty.</p>
-      <p class="meta">Google dorks · Burp Suite · manual testing</p>
-    </article>
-
-    <article class="card">
-      <h4>Earlier builds</h4>
-      <p>NotePass (2023–2024), an Android password manager with AES-256 encryption and encrypted backup, and a network scan console.</p>
-      <p class="meta">Java · React · Python</p>
-    </article>
-  </section>
-  </div>
+  <p class="dir">personal/</p>
+  <article class="flag">
+    <div>
+      <h3>Auth Analyzer</h3>
+      <p>A Chrome and Edge extension that explains, in plain words, what each app connected to your Google Account can access. It runs locally, with no AI and no external service.</p>
+      <p class="actions">
+        <a class="btn solid" href="https://ai-deamon.github.io/auth-analyzer/" target="_blank" rel="noopener noreferrer">Try the demo</a>
+        <a class="btn" href="https://github.com/AI-Deamon/auth-analyzer" target="_blank" rel="noopener noreferrer">View the code</a>
+      </p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 296 136" role="img" aria-label="105 dots, one per connected app; 10 are highlighted"><circle cx="8" cy="8" r="6" class="hit"/><circle cx="28" cy="8" r="6" class="hit"/><circle cx="48" cy="8" r="6" class="hit"/><circle cx="68" cy="8" r="6" class="hit"/><circle cx="88" cy="8" r="6" class="hit"/><circle cx="108" cy="8" r="6" class="hit"/><circle cx="128" cy="8" r="6" class="hit"/><circle cx="148" cy="8" r="6" class="hit"/><circle cx="168" cy="8" r="6" class="hit"/><circle cx="188" cy="8" r="6" class="hit"/><circle cx="208" cy="8" r="6"/><circle cx="228" cy="8" r="6"/><circle cx="248" cy="8" r="6"/><circle cx="268" cy="8" r="6"/><circle cx="288" cy="8" r="6"/><circle cx="8" cy="28" r="6"/><circle cx="28" cy="28" r="6"/><circle cx="48" cy="28" r="6"/><circle cx="68" cy="28" r="6"/><circle cx="88" cy="28" r="6"/><circle cx="108" cy="28" r="6"/><circle cx="128" cy="28" r="6"/><circle cx="148" cy="28" r="6"/><circle cx="168" cy="28" r="6"/><circle cx="188" cy="28" r="6"/><circle cx="208" cy="28" r="6"/><circle cx="228" cy="28" r="6"/><circle cx="248" cy="28" r="6"/><circle cx="268" cy="28" r="6"/><circle cx="288" cy="28" r="6"/><circle cx="8" cy="48" r="6"/><circle cx="28" cy="48" r="6"/><circle cx="48" cy="48" r="6"/><circle cx="68" cy="48" r="6"/><circle cx="88" cy="48" r="6"/><circle cx="108" cy="48" r="6"/><circle cx="128" cy="48" r="6"/><circle cx="148" cy="48" r="6"/><circle cx="168" cy="48" r="6"/><circle cx="188" cy="48" r="6"/><circle cx="208" cy="48" r="6"/><circle cx="228" cy="48" r="6"/><circle cx="248" cy="48" r="6"/><circle cx="268" cy="48" r="6"/><circle cx="288" cy="48" r="6"/><circle cx="8" cy="68" r="6"/><circle cx="28" cy="68" r="6"/><circle cx="48" cy="68" r="6"/><circle cx="68" cy="68" r="6"/><circle cx="88" cy="68" r="6"/><circle cx="108" cy="68" r="6"/><circle cx="128" cy="68" r="6"/><circle cx="148" cy="68" r="6"/><circle cx="168" cy="68" r="6"/><circle cx="188" cy="68" r="6"/><circle cx="208" cy="68" r="6"/><circle cx="228" cy="68" r="6"/><circle cx="248" cy="68" r="6"/><circle cx="268" cy="68" r="6"/><circle cx="288" cy="68" r="6"/><circle cx="8" cy="88" r="6"/><circle cx="28" cy="88" r="6"/><circle cx="48" cy="88" r="6"/><circle cx="68" cy="88" r="6"/><circle cx="88" cy="88" r="6"/><circle cx="108" cy="88" r="6"/><circle cx="128" cy="88" r="6"/><circle cx="148" cy="88" r="6"/><circle cx="168" cy="88" r="6"/><circle cx="188" cy="88" r="6"/><circle cx="208" cy="88" r="6"/><circle cx="228" cy="88" r="6"/><circle cx="248" cy="88" r="6"/><circle cx="268" cy="88" r="6"/><circle cx="288" cy="88" r="6"/><circle cx="8" cy="108" r="6"/><circle cx="28" cy="108" r="6"/><circle cx="48" cy="108" r="6"/><circle cx="68" cy="108" r="6"/><circle cx="88" cy="108" r="6"/><circle cx="108" cy="108" r="6"/><circle cx="128" cy="108" r="6"/><circle cx="148" cy="108" r="6"/><circle cx="168" cy="108" r="6"/><circle cx="188" cy="108" r="6"/><circle cx="208" cy="108" r="6"/><circle cx="228" cy="108" r="6"/><circle cx="248" cy="108" r="6"/><circle cx="268" cy="108" r="6"/><circle cx="288" cy="108" r="6"/><circle cx="8" cy="128" r="6"/><circle cx="28" cy="128" r="6"/><circle cx="48" cy="128" r="6"/><circle cx="68" cy="128" r="6"/><circle cx="88" cy="128" r="6"/><circle cx="108" cy="128" r="6"/><circle cx="128" cy="128" r="6"/><circle cx="148" cy="128" r="6"/><circle cx="168" cy="128" r="6"/><circle cx="188" cy="128" r="6"/><circle cx="208" cy="128" r="6"/><circle cx="228" cy="128" r="6"/><circle cx="248" cy="128" r="6"/><circle cx="268" cy="128" r="6"/><circle cx="288" cy="128" r="6"/></svg>
+      <figcaption>One real account: <strong>105 apps</strong> connected, and <em>only 10</em> could reach account data such as Gmail or Drive.</figcaption>
+    </figure>
+  </article>
+  <ul class="rows">
+    <li>
+      <h3>AI-DLP</h3>
+      <p>Spots secrets and personal data before they reach an AI tool, then warns, cleans or blocks. Built with a friend, still in testing. Python, JavaScript.</p>
+    </li>
+    <li>
+      <h3>CyberMap</h3>
+      <p>An open map of free cyber security learning resources across 15 domains. Next.js, TypeScript, Supabase.</p>
+      <a href="https://github.com/AI-Deamon/cybermap" target="_blank" rel="noopener noreferrer">Code</a>
+    </li>
+    <li>
+      <h3>NotePass</h3>
+      <p>Android password manager with AES-256 encryption and encrypted backup. Java, 2023–2024.</p>
+    </li>
+  </ul>
 </section>
 
 <section class="wrap" id="teaching">
-  <h2>Teaching</h2>
-  <div class="body">
+  <h2><span>$ cat</span> course.md</h2>
   <div class="course">
     <div class="course-intro">
       <h3>Practical Cyber Security</h3>
@@ -288,30 +269,24 @@ Cookie: role=admin</pre>
       <li><h4>Week 4: break in, then defend</h4><p>Web exploitation, post-exploitation, AI security, blue team work and careers.</p></li>
     </ol>
   </div>
-  </div>
 </section>
 
 <section class="wrap" id="skills">
-  <h2>Skills</h2>
-  <div class="body">
+  <h2><span>$ cat</span> skills.txt</h2>
   <dl class="skills">
-    <div><dt>Offensive security</dt><dd>Web app and API penetration testing, VAPT, OWASP Top 10, authentication and authorization testing</dd></div>
-    <div><dt>Pentest tools</dt><dd>Burp Suite, Metasploit, Nmap</dd></div>
+    <div><dt>Offensive security</dt><dd>Web app and API penetration testing, VAPT, OWASP Top 10, Burp Suite, Metasploit, Nmap</dd></div>
     <div><dt>DevSecOps</dt><dd>Jenkins, CI/CD security pipelines, SonarQube, Dependency-Check, Trivy, OWASP ZAP, Docker</dd></div>
     <div><dt>Monitoring and SIEM</dt><dd>Splunk, Wazuh, Security Onion, Sysmon, Winlogbeat</dd></div>
-    <div><dt>Programming</dt><dd>Python, Bash</dd></div>
-    <div><dt>Platforms</dt><dd>Linux (Ubuntu, Kali), Windows, Android</dd></div>
+    <div><dt>Code and platforms</dt><dd>Python, Bash, Linux (Ubuntu, Kali), Windows, Android</dd></div>
     <div><dt>Learning now</dt><dd>AI and LLM security: prompt injection, OWASP LLM Top 10</dd></div>
     <div><dt>Certifications</dt><dd>CEH, EC-Council (in progress) · Cybersecurity Essentials · Google IT Support</dd></div>
     <div><dt>Education</dt><dd>B.Tech in Computer Science (Cyber Security), Parul University, Vadodara, 2020–2024, CGPA 7.43</dd></div>
     <div><dt>Languages</dt><dd>English, Telugu, Hindi</dd></div>
   </dl>
-  </div>
 </section>
 
 <section class="wrap contact" id="contact">
-  <h2>Contact</h2>
-  <div class="body">
+  <h2><span>$</span> ./contact</h2>
   <p class="lede">Hiring for penetration testing or application security, or want an app tested? Write to me.</p>
   <p><a class="email" id="email" href="mailto:pittalabhasker2@gmail.com">pittalabhasker2@gmail.com</a></p>
   <p class="actions">
@@ -320,7 +295,6 @@ Cookie: role=admin</pre>
     <a class="btn" href="https://github.com/AI-Deamon" target="_blank" rel="noopener noreferrer">GitHub</a>
     <span id="copied" role="status"></span>
   </p>
-  </div>
 </section>
 </main>
 

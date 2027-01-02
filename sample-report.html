@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sample penetration test report · Bhaskar Pittala</title>
+<meta name="description" content="A sample penetration test report by Bhaskar Pittala, based on the ColddBox lab machine: rated findings with evidence, impact and fixes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B1014'/%3E%3Cpath d='M7 9l8 7-8 7' fill='none' stroke='%23FF9F43' stroke-width='3'/%3E%3Cpath d='M17 24h9' stroke='%2300FFD1' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Martian+Mono:wdth,wght@87.5,500;87.5,700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="index.html">bhaskar@pittala:~$</a>
+    <a class="btn small" href="index.html#contact">Get in touch</a>
+  </div>
+</header>
+<main id="main">
+<div class="wrap report">
+  <h1>Sample penetration test report</h1>
+  <p class="note">This is a practice test on ColddBox, a deliberately vulnerable lab machine. It is not client work. It shows how I write up what I find.</p>
+
+  <h2>Summary</h2>
+  <p>An attacker on the same network could go from the public website to full control of the server. Three weaknesses link together: a guessable password, a dashboard that can run code, and a system program with too much power.</p>
+  <p>Fixing any one of the three high findings would have broken this chain. Start with the password.</p>
+
+  <h2>Scope</h2>
+  <dl class="facts">
+    <div><dt>Target</dt><dd>One ColddBox virtual machine running WordPress</dd></div>
+    <div><dt>Starting point</dt><dd>Same network, no login</dd></div>
+    <div><dt>Tested</dt><dd>February 2024, from Kali Linux in VirtualBox</dd></div>
+    <div><dt>Tools</dt><dd>netdiscover, Nmap, WPScan, Netcat, GTFOBins</dd></div>
+    <div><dt>Retest</dt><dd>Not done, as the lab is meant to stay vulnerable</dd></div>
+  </dl>
+
+  <h2>Findings</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Finding</th><th scope="col">Severity</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#f1">Guessable WordPress password</a></td><td><span class="sev high">High</span></td></tr>
+      <tr><td><a href="#f2">Dashboard can run code on the server</a></td><td><span class="sev high">High</span></td></tr>
+      <tr><td><a href="#f3">Any user can become root</a></td><td><span class="sev high">High</span></td></tr>
+      <tr><td><a href="#f4">Usernames can be listed</a></td><td><span class="sev low">Low</span></td></tr>
+      <tr><td><a href="#f5">Second service exposed</a></td><td><span class="sev info">Info</span></td></tr>
+    </tbody>
+  </table></div>
+  <article class="finding" id="f1">
+    <span class="sev high">High</span>
+    <h3>Guessable WordPress password</h3>
+    <h4>Evidence</h4><p>WPScan listed three usernames. A brute-force run with the public <code>rockyou.txt</code> wordlist then found the password for the account <code>c0ldd</code>, a ten-digit number (<code>98••••••••</code>, masked here). It opened the admin dashboard.</p>
+    <h4>Impact</h4><p>Anyone who can reach the login page can take over the site: change pages, read its data and manage users.</p>
+    <h4>Fix</h4><p>Change the password now. Limit login attempts, reject passwords found in breach lists, and require a second factor for administrators.</p>
+  </article>
+  <article class="finding" id="f2">
+    <span class="sev high">High</span>
+    <h3>Dashboard can run code on the server</h3>
+    <h4>Evidence</h4><p>From the admin dashboard, Appearance &gt; Editor let me replace the theme's 404 page with a PHP reverse shell. Opening a missing page ran it, and Netcat received a shell on the server.</p>
+    <h4>Impact</h4><p>A stolen dashboard login becomes control of the web server, not just the website.</p>
+    <h4>Fix</h4><p>Add <code>define('DISALLOW_FILE_EDIT', true);</code> to <code>wp-config.php</code>, and make theme files read-only for the web server account.</p>
+  </article>
+  <article class="finding" id="f3">
+    <span class="sev high">High</span>
+    <h3>Any user can become root</h3>
+    <h4>Evidence</h4><p>The <code>find</code> program has the SUID bit set, so it runs as root for everyone. A documented GTFOBins technique turned that into a root shell, which opened files that were denied before.</p>
+    <h4>Impact</h4><p>An attacker with any foothold controls the whole machine, including every file, account and log.</p>
+    <h4>Fix</h4><p>Remove the bit with <code>chmod u-s</code> on the <code>find</code> binary, then review which other programs carry it.</p>
+  </article>
+  <article class="finding" id="f4">
+    <span class="sev low">Low</span>
+    <h3>Usernames can be listed</h3>
+    <h4>Evidence</h4><p>WPScan returned three valid usernames without logging in: <code>c0ldd</code>, <code>hugo</code> and <code>philip</code>.</p>
+    <h4>Impact</h4><p>It gives an attacker half of each login, and here it made the password attack possible.</p>
+    <h4>Fix</h4><p>Block user enumeration, and show the same login error whether or not the username exists.</p>
+  </article>
+  <article class="finding" id="f5">
+    <span class="sev info">Info</span>
+    <h3>Second service exposed</h3>
+    <h4>Evidence</h4><p><code>nmap -sV</code> found ports 80 and 4512 open. Only the website on port 80 was tested further.</p>
+    <h4>Impact</h4><p>Each open service is one more thing to patch and defend.</p>
+    <h4>Fix</h4><p>Confirm port 4512 is needed. If it is, limit it to known addresses.</p>
+  </article>
+
+  <h2>How I rate severity</h2>
+  <ul class="plain">
+    <li><strong>High:</strong> gives an attacker control of the site or server.</li>
+    <li><strong>Low:</strong> does little alone, but helps another attack.</li>
+    <li><strong>Info:</strong> not a weakness by itself, but worth checking.</li>
+  </ul>
+  <p class="actions">
+    <a class="btn solid" href="index.html#contact">Get in touch</a>
+    <a class="btn" href="index.html">Back to portfolio</a>
+  </p>
+</div>
+</main>
+<footer class="wrap"><p>Bhaskar Pittala · Bengaluru</p></footer>
+</body>
+</html>
